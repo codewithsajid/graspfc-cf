@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+build/
+dist/
+
+# Released annotations and downloaded scenes (fetched separately; see data/README.md).
+# The synthetic smoke sample under data/sample/ IS tracked.
+data/cf/
+data/graspnet_scenes/
+data/*.tar*
+data/*.zip
+
+# Run outputs and weights (fetched by data/download.py into checkpoints/<model>/;
+# only checkpoints/README.md is tracked)
+runs/
+*.pt
+*.pth
+*.ckpt
+checkpoints/*
+!checkpoints/README.md
+
+# Raw Isaac Sim renders used to build the GIFs (the GIFs themselves are tracked).
+isaac_frames/
+assets/frames/
+
+# Logs
+*.log
+wandb/

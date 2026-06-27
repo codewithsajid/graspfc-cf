@@ -1,0 +1,120 @@
+{
+  "metric_chance": {
+    "cf_pair_auroc": 0.5,
+    "within_grasp_auroc": 0.5,
+    "pick_clear_accuracy": 0.5
+  },
+  "notes": "Natural AUROC ranks feasible above infeasible on the unmodified GraspNet-1B test split (120k grasps). CF-pair AUROC ranks the clear variant above the obstacle-inserted variant at an identical pose (n=1065 same-pose pairs). within_grasp_auroc and pick_clear_accuracy are not broken out per model in the paper; null means not reported. GRN's cf_pair_auroc is the same-bounding-box shape-swap AUROC (0.500 by construction): it detects obstacle presence but is blind to sub-bbox shape.",
+  "entries": [
+    {
+      "name": "GraspFC-NNet",
+      "regime": "R0",
+      "input": "pose+crop",
+      "params": 1650000,
+      "natural_auroc": 0.995,
+      "cf_pair_auroc": 0.491,
+      "within_grasp_auroc": null,
+      "pick_clear_accuracy": null,
+      "source": "paper Table 1, Table 2"
+    },
+    {
+      "name": "GraspFC-Conv3D",
+      "regime": "R0",
+      "input": "pose+voxels",
+      "params": 9700000,
+      "natural_auroc": 0.976,
+      "cf_pair_auroc": 0.497,
+      "within_grasp_auroc": null,
+      "pick_clear_accuracy": null,
+      "source": "paper Table 1, Table 2"
+    },
+    {
+      "name": "GraspFC-PTX",
+      "regime": "R0",
+      "input": "pose+cloud (PTv3)",
+      "params": 9000000,
+      "natural_auroc": 0.996,
+      "cf_pair_auroc": 0.498,
+      "within_grasp_auroc": null,
+      "pick_clear_accuracy": null,
+      "source": "paper Table 1, Table 2"
+    },
+    {
+      "name": "SceneCollisionNet",
+      "regime": "R1+R2",
+      "input": "voxels",
+      "params": 26000000,
+      "natural_auroc": 0.964,
+      "cf_pair_auroc": 0.470,
+      "within_grasp_auroc": null,
+      "pick_clear_accuracy": null,
+      "source": "paper Table 1, Table 2; home-turf interv. 0.821 in Table 4"
+    },
+    {
+      "name": "PIGINet",
+      "regime": "R1+R2",
+      "input": "tokens",
+      "params": 31000000,
+      "natural_auroc": 0.960,
+      "cf_pair_auroc": 0.500,
+      "within_grasp_auroc": null,
+      "pick_clear_accuracy": null,
+      "source": "paper Table 1, Table 2; home-turf kitchen interv. 0.470 in Table 4"
+    },
+    {
+      "name": "NFC",
+      "regime": "R1",
+      "input": "depth",
+      "params": 22800,
+      "natural_auroc": 0.965,
+      "cf_pair_auroc": 0.504,
+      "within_grasp_auroc": null,
+      "pick_clear_accuracy": null,
+      "source": "paper Table 1, Table 2"
+    },
+    {
+      "name": "AGFP-Net",
+      "regime": "R1",
+      "input": "depth views",
+      "params": 33000000,
+      "natural_auroc": 0.920,
+      "cf_pair_auroc": 0.498,
+      "within_grasp_auroc": null,
+      "pick_clear_accuracy": null,
+      "source": "paper Table 1, Table 2"
+    },
+    {
+      "name": "GRN",
+      "regime": "R2",
+      "input": "box+pose",
+      "params": 2300000,
+      "natural_auroc": 0.995,
+      "cf_pair_auroc": 0.500,
+      "within_grasp_auroc": null,
+      "pick_clear_accuracy": null,
+      "source": "paper Table 1, Table 2, Table 4; cf_pair is same-bbox shape-swap AUROC (detects presence, blind to sub-bbox shape)"
+    },
+    {
+      "name": "scene-blind (reference)",
+      "regime": "reference",
+      "input": "pose-only",
+      "params": null,
+      "natural_auroc": null,
+      "cf_pair_auroc": 0.5,
+      "within_grasp_auroc": 0.5,
+      "pick_clear_accuracy": 0.5,
+      "source": "graspfc_cf.SceneBlindBaseline; chance by construction (run on data/sample)"
+    },
+    {
+      "name": "clearance readout (reference)",
+      "regime": "reference",
+      "input": "param-free geometric read",
+      "params": null,
+      "natural_auroc": null,
+      "cf_pair_auroc": 0.899,
+      "within_grasp_auroc": 0.911,
+      "pick_clear_accuracy": null,
+      "source": "graspfc_cf.ClearanceReadout; param-free min-clearance readout on the released set (paper supp; 1.000 on the synthetic data/sample smoke set)"
+    }
+  ]
+}

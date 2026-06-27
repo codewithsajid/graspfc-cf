@@ -1,0 +1,29 @@
+# Planner and relabel configuration. These are the values the released labels
+# were generated under; change them only if you intend to regenerate labels.
+
+oracle:
+  standoff: 0.10          # pre-grasp standoff back along the approach (m)
+  max_iters: 1500         # BiRRT-Connect iteration cap per plan call
+  step_size: 0.08         # tree extension step in joint space (rad)
+  connect_step_size: 0.04 # edge collision-check resolution (rad)
+  goal_bias: 0.05         # probability a sample is the goal config
+  contact_tolerance: 0.005 # penetration depth tolerated before a contact counts
+
+cloud:
+  epsilon: 0.05           # drop scene points within this of a grasp (target carve)
+  voxel: 0.002            # kept for API parity; the mesh path does not voxelize
+
+determinism:
+  n_seeds: 8              # re-run the planner this many times per check
+  # The datasheet check: 8 seeds on held-out grasps gave 0/480 flips, so the
+  # label is effectively deterministic (noise <= 0.6% at 95%, rule of three).
+
+sweeps:
+  sizes_cm: [1.5, 3.0, 5.0]      # obstacle half-extent sweep
+  standoffs_cm: [5.0, 10.0, 15.0] # pre-grasp standoff sweep
+  graded_offsets_cm: [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0]  # blocking to harmless
+
+run:
+  workers: 16             # multiprocessing pool size over grasps
+  per_scene_cap: 6        # at most this many grasps per (scene, camera)
+  split: novel            # split label written onto every emitted record

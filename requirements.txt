@@ -1,0 +1,14 @@
+# Core audit harness (graspfc_cf + audit/): pure CPU, runs the smoke sample.
+numpy>=1.23
+scipy>=1.9
+scikit-learn>=1.1
+
+# Relabeling pipeline (relabel/): the only part that calls a motion planner.
+# Needed solely to regenerate labels for a new obstacle family; not required to
+# audit a model on the released annotations.
+pybullet>=3.2
+
+# Fetching annotations or checkpoints from a Google Drive link (data/download.py).
+# Only needed if a Drive link is set in data/sources.json.
+gdown>=4.6
+

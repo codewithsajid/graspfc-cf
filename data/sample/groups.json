@@ -1,0 +1,1016 @@
+[
+  {
+    "group_id": "s0_graded",
+    "ref": {
+      "scene_id": 0,
+      "camera": "realsense",
+      "ann_id": 0,
+      "obj_id": 0,
+      "grasp_index": 0
+    },
+    "grasp": {
+      "pose": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.46000000834465027
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.11999999731779099
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.09000000357627869
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 0.08,
+      "score": 0.9
+    },
+    "offsets": [
+      {
+        "offset_cm": 0.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.46000000834465027,
+            -0.11999999731779099,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 3.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.4900000083146503,
+            -0.11999999731779099,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 6.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5200000082846503,
+            -0.11999999731779099,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 9.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5500000082546502,
+            -0.11999999731779099,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 12.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5800000082246503,
+            -0.11999999731779099,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 15.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.6100000081946503,
+            -0.11999999731779099,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      }
+    ],
+    "split": "novel"
+  },
+  {
+    "group_id": "s1_graded",
+    "ref": {
+      "scene_id": 1,
+      "camera": "realsense",
+      "ann_id": 1,
+      "obj_id": 0,
+      "grasp_index": 0
+    },
+    "grasp": {
+      "pose": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.09000000357627869
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 0.08,
+      "score": 0.9
+    },
+    "offsets": [
+      {
+        "offset_cm": 0.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5,
+            0.0,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 3.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.52999999997,
+            0.0,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 6.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.55999999994,
+            0.0,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 9.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.58999999991,
+            0.0,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 12.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.61999999988,
+            0.0,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 15.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.64999999985,
+            0.0,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      }
+    ],
+    "split": "novel"
+  },
+  {
+    "group_id": "s2_graded",
+    "ref": {
+      "scene_id": 2,
+      "camera": "realsense",
+      "ann_id": 2,
+      "obj_id": 0,
+      "grasp_index": 0
+    },
+    "grasp": {
+      "pose": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.5400000214576721
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.10000000149011612
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.09000000357627869
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 0.08,
+      "score": 0.9
+    },
+    "offsets": [
+      {
+        "offset_cm": 0.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5400000214576721,
+            0.10000000149011612,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 3.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5700000214276721,
+            0.10000000149011612,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 6.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.6000000213976722,
+            0.10000000149011612,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 9.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.6300000213676721,
+            0.10000000149011612,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 12.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.6600000213376721,
+            0.10000000149011612,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 15.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.6900000213076721,
+            0.10000000149011612,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      }
+    ],
+    "split": "novel"
+  },
+  {
+    "group_id": "s3_graded",
+    "ref": {
+      "scene_id": 3,
+      "camera": "realsense",
+      "ann_id": 3,
+      "obj_id": 0,
+      "grasp_index": 0
+    },
+    "grasp": {
+      "pose": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.4399999976158142
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.07999999821186066
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.09000000357627869
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 0.08,
+      "score": 0.9
+    },
+    "offsets": [
+      {
+        "offset_cm": 0.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.4399999976158142,
+            0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 3.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.46999999758581423,
+            0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 6.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.4999999975558142,
+            0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 9.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5299999975258142,
+            0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 12.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5599999974958142,
+            0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 15.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5899999974658142,
+            0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      }
+    ],
+    "split": "novel"
+  },
+  {
+    "group_id": "s4_graded",
+    "ref": {
+      "scene_id": 4,
+      "camera": "realsense",
+      "ann_id": 4,
+      "obj_id": 0,
+      "grasp_index": 0
+    },
+    "grasp": {
+      "pose": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.5199999809265137
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.07999999821186066
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.09000000357627869
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 0.08,
+      "score": 0.9
+    },
+    "offsets": [
+      {
+        "offset_cm": 0.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5199999809265137,
+            -0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 3.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5499999808965137,
+            -0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 6.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5799999808665137,
+            -0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 9.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.6099999808365136,
+            -0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 12.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.6399999808065137,
+            -0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 15.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.6699999807765137,
+            -0.07999999821186066,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      }
+    ],
+    "split": "novel"
+  },
+  {
+    "group_id": "s5_graded",
+    "ref": {
+      "scene_id": 5,
+      "camera": "realsense",
+      "ann_id": 5,
+      "obj_id": 0,
+      "grasp_index": 0
+    },
+    "grasp": {
+      "pose": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.47999998927116394
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.14000000059604645
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.09000000357627869
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 0.08,
+      "score": 0.9
+    },
+    "offsets": [
+      {
+        "offset_cm": 0.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.47999998927116394,
+            0.14000000059604645,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 3.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.509999989241164,
+            0.14000000059604645,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 0.0,
+        "reason": "blocked_approach"
+      },
+      {
+        "offset_cm": 6.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.539999989211164,
+            0.14000000059604645,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 9.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5699999891811639,
+            0.14000000059604645,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 12.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.5999999891511639,
+            0.14000000059604645,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      },
+      {
+        "offset_cm": 15.0,
+        "obstacle": {
+          "kind": "box",
+          "params": {
+            "half_extents": [
+              0.025,
+              0.025,
+              0.025
+            ]
+          },
+          "position": [
+            0.629999989121164,
+            0.14000000059604645,
+            0.14000000059604645
+          ],
+          "family": "corridor"
+        },
+        "label": 1.0,
+        "reason": "clear"
+      }
+    ],
+    "split": "novel"
+  }
+]

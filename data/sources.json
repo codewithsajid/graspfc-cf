@@ -1,0 +1,20 @@
+{
+  "_comment": "Paste your hosting links here once; download.py reads only this file. Each entry takes a Google Drive share link OR a raw file id OR any direct https url, plus an optional md5 for integrity. Leave a field empty until the host is live.",
+  "annotations": {
+    "url": "",
+    "gdrive": "",
+    "md5": "",
+    "dest": "cf",
+    "note": "The planner-verified counterfactual annotations (pairs.json, groups.json). Small. Recommended primary host: Zenodo or HuggingFace; gdrive works too."
+  },
+  "models": {
+    "graspfc_ptx_cf": {
+      "url": "", "gdrive": "", "md5": "",
+      "note": "GraspFC-PTX trained from scratch on counterfactual labels (CF-pair 0.991). Architecture: see the separate feasibility benchmark repo."
+    },
+    "clearance_tokenizer": {
+      "url": "", "gdrive": "", "md5": "",
+      "note": "The clearance-aware tokenization head (CF-pair 0.983, 23k params)."
+    }
+  }
+}
