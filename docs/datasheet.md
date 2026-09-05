@@ -1,10 +1,10 @@
 # Datasheet for GraspFC-CF
 
 A "Datasheets for Datasets" (Gebru et al., 2021) record for the planner-verified
-counterfactual benchmark released with *Grasp-Feasibility Predictors Are
-Collision-Blind*. It extends a separate audited natural-accuracy feasibility benchmark
-with a same-pose obstacle contrast, the one piece of evidence the natural distribution
-does not contain.
+counterfactual benchmark released with *Auditing Grasp Feasibility Predictors with
+Planner-Verified Counterfactuals*. It extends a separate audited natural-accuracy
+feasibility benchmark with a same-pose obstacle contrast, the one piece of evidence
+the natural distribution does not contain.
 
 All labels are produced in simulation by a motion planner. The intended use is to
 **audit obstacle-awareness** of feasibility predictors, **not** to certify
@@ -14,21 +14,22 @@ deployment safety on a real robot.
 
 **For what purpose was the dataset created?**
 Learned grasp-feasibility predictors report near-perfect accuracy (0.92 to 0.996
-AUROC) on point-cloud benchmarks, yet collision decides 57.8% of infeasible
-grasps (47.6% blocked transit, 10.2% blocked approach; reachability is the other
-42.2%). A naturally sampled benchmark cannot separate a collision checker from a
-model that ignores collisions, because its feasibility labels are geometrically
-separated: the label flips at a contact boundary that natural sampling almost
-never straddles, so the fixed-pose obstacle contrast is essentially absent. This
-benchmark was created to supply that missing contrast: a same-pose, planner-relabeled
-obstacle insertion on which a scene-blind model scores chance by construction.
+AUROC) on point-cloud benchmarks, yet collision decides 64.3% of infeasible
+grasps (49.0% blocked transit, 15.3% blocked approach; reachability is the other
+35.7%). A naturally sampled benchmark cannot tell a collision-aware model apart from
+one that never has to use the collision term, because its feasibility labels are
+geometrically separated: the label flips at a contact boundary that natural sampling
+almost never straddles, so the fixed-pose obstacle contrast is essentially absent.
+This benchmark was created to supply that missing contrast: a same-pose,
+planner-relabeled obstacle insertion on which a pose-only model scores chance by
+construction.
 
 **Who created the dataset and on whose behalf?**
 The authors of the paper, as an evaluation-and-datasets contribution. It is disjoint
 from the audited benchmark it extends: that work contributes the feasibility
 predictors and their natural-accuracy labels; this work contributes the
-counterfactual protocol, the three interventional metrics, and the
-collision-blindness diagnosis.
+counterfactual protocol, the three interventional metrics, and the audit of
+whether those predictors actually use collision-relevant geometry.
 
 **Who funded the creation of the dataset?**
 See the paper acknowledgements.
@@ -137,8 +138,9 @@ Yes, by two checks. (1) The edit causes a real, local flip: 99.2% of causal boxe
 induce an approach collision, while a matched box placed 30 cm off-corridor leaves
 the grasp feasible 97.5% of the time. (2) The obstacle survives downsampling: 100%
 of items retain at least one obstacle point (about 13 on average) after
-farthest-point sampling to the 2048-point model input. So a flat prediction means a
-model is ignoring visible evidence, not missing it.
+farthest-point sampling to the 2048-point model input. So a flat prediction reflects
+whether a model's training required it to use this evidence, not whether the
+evidence reached the model at all.
 
 **Who was involved and how were they compensated?**
 Label production is automated (the planner). No crowd workers were involved.
@@ -149,7 +151,7 @@ Label production is automated (the planner). No crowd workers were involved.
 Yes. Base-feasible GraspNet-1B grasps are selected, an obstacle is inserted, and the
 edited scene is relabeled by the planner. Each infeasible grasp is attributed to the
 first binding constraint in pipeline order (IK, then pre-grasp IK, then approach,
-then path from home), which is how the 57.8% geometry share is computed (a lower
+then path from home), which is how the 64.3% collision share is computed (a lower
 bound on the share for which collision is binding at all).
 
 **Was the raw data saved?**

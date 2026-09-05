@@ -21,9 +21,9 @@ taxonomy, and where each model lives.
 Natural AUROC ranks feasible above infeasible on the unmodified GraspNet-1B test
 split (120k grasps, 91,365 infeasible); CF-pair AUROC ranks the clear above the
 obstacle-inserted variant at an identical pose (n = 1,065 same-pose pairs). Chance
-0.5. *GRN, run on its own panda_3d_4 benchmark, **detects** obstacle presence but is
-blind to sub-bounding-box shape; its entry is the same-bounding-box shape-swap AUROC
-(see below). Numbers are from Tables 1 and 2 of the paper.
+0.5. *GRN, run on its own panda_3d_4 benchmark, **detects** obstacle presence but
+does not resolve sub-bounding-box shape; its entry is the same-bounding-box
+shape-swap AUROC (see below). Numbers are from Tables 1 and 2 of the paper.
 
 These methods originally report different, non-AUROC metrics on their own data
 (SceneCollisionNet accuracy 93.2%, AP 0.990; PIGINet validation accuracy 0.89 with an
@@ -75,55 +75,61 @@ kitchen). Both are AUROC, chance 0.5.
 This is important and easy to misread: the three released-weights systems fail in
 **three different ways**, not all to chance.
 
-- **PIGINet (exact released architecture, its PR2 kitchen):** blind. Replaying the
-  authors' saved 35-body scene and strict-loading the released head, it calls a
-  planner-blocked pick feasible 90% of the time (ground truth 0%) over 450
-  counterfactual pairs; clear-vs-blocked AUROC 0.47. Because it predicts feasibility
-  for whole action sequences, the protocol extends unchanged to multi-step plans.
+- **PIGINet (exact released architecture, its PR2 kitchen):** does not track the
+  corridor at all. Replaying the authors' saved 35-body scene and strict-loading
+  the released head, it calls a planner-blocked pick feasible 90% of the time
+  (ground truth 0%) over 450 counterfactual pairs; clear-vs-blocked AUROC 0.47.
+  Because it predicts feasibility for whole action sequences, the protocol extends
+  unchanged to multi-step plans.
 - **SceneCollisionNet (released checkpoint, its ACRONYM scenes):** degraded and
-  miscalibrated, **not** flat-blind. It detects presence (removing the obstacle
+  miscalibrated, not flat non-responsive. It detects presence (removing the obstacle
   drops the collision score 0.67 to 0.12), but its contact boundary is mush: the held
   object scores 0.66 overlapping, 0.59 just-touching, 0.46 at a 6 cm clear gap, where
   an ideal checker steps sharply from 1 to 0 (contact-boundary precision only 21%).
   The same-bounding-box shape swap moves it only to AUROC 0.821 at 12.5 cm voxels.
-- **GRN (released checkpoint, its panda_3d_4 benchmark):** **NOT blind to presence.**
-  It detects an inserted box (feasibility 1.00 to 0.00, clear-vs-blocked AUROC 1.00)
-  and tracks bounding-box clearance monotonically. It is blind only to **sub-bounding-box
-  shape**: a box and its inscribed same-bounding-box ellipsoid score identically, so
-  the shape-swap AUROC is exactly 0.500 *by construction* (its input is a box). Shape
-  is decisive for 14% of configurations; two further geometry holes (out-of-plane
-  tilt 72.5% false-clear, concavity 100% false-block) are detailed in the paper
-  supplement.
+- **GRN (released checkpoint, its panda_3d_4 benchmark):** **detects presence.**
+  It responds to an inserted box (feasibility 1.00 to 0.00, clear-vs-blocked AUROC
+  1.00) and tracks bounding-box clearance monotonically. What it does not resolve is
+  **sub-bounding-box shape**: a box and its inscribed same-bounding-box ellipsoid
+  score identically, so the shape-swap AUROC is exactly 0.500 *by construction* (its
+  input is a box). Shape is decisive for 14% of configurations; two further geometry
+  holes (out-of-plane tilt 72.5% false-clear, concavity 100% false-block) are
+  detailed in the paper supplement.
 
-The common thread is geometry-agnosticism below each representation's resolution, not
-a uniform fall to chance.
+The common thread is that each stops resolving geometry below its own
+representation's resolution — not a uniform fall to chance for the same reason.
 
 ## Representation-to-failure taxonomy
 
 For each model, the coarsest collision geometry its representation can resolve, and
 the mechanism behind the collapse. Geometry below that resolution is invisible.
 
-| Model | Resolves at | Natural | CF-pair | Why it is blind below that |
+| Model | Resolves at | Natural | CF-pair | Why it stops there |
 |---|---|---:|---:|---|
 | GraspFC-NNet | crop pool | 0.995 | 0.491 | global pool over the grasp-local crop |
 | GraspFC-Conv3D | voxel grid | 0.976 | 0.497 | sub-voxel geometry averaged out |
-| GraspFC-PTX | point pool | 0.996 | 0.498 | critical-point-set pool, obstacle off the skeleton |
+| GraspFC-PTX | point pool | 0.996 | 0.498 | max-pooled feature moves, but not in a readable direction |
 | SceneCollisionNet | 12.5 cm voxel | 0.964 | 0.470 | contact boundary below the cell size |
 | PIGINet | object token | 0.960 | 0.500 | obstacle is one pose-keyed token |
 | NFC | 2-channel depth | 0.965 | 0.504 | rides the shortcut despite its neighbor channel |
-| AGFP-Net | 5-view depth | 0.920 | 0.498 | visible in all views, still ignored |
-| GRN (released) | box + yaw | 0.995 | 0.500* | detects the box, blind below it |
+| AGFP-Net | 5-view depth | 0.920 | 0.498 | visible in all views, score doesn't track it |
+| GRN (released) | box + yaw | 0.995 | 0.500* | detects the box, not the shape inside it |
 
-For a max-pooled point encoder the blindness is **exact**: by PointNet's
-critical-point-set theorem the global feature is fixed by a sparse critical set, so an
-inserted obstacle within the critical hull cannot change the feature by construction.
-The other backbones (voxel, token, transformer, depth-view) have no single global
-pool, so for them the result is empirical, but it appears in all of them.
+For a max-pooled point encoder, PointNet's critical-point-set theorem is sometimes
+read as guaranteeing this by construction. It does not: the theorem only holds when
+no inserted point raises any pooled channel, which is a condition on the learned
+per-point map, not on the geometry. We measured it directly on GraspFC-NNet's
+max-pooled branch: the obstacle raises 31.5 of 256 channels and moves the pooled
+feature *more* than mean pooling would (0.174 vs. 0.099). The feature moves; what it
+lacks is a consistent direction toward "infeasible" (mean cosine alignment to the
+readable direction +0.043). The other backbones (voxel, token, transformer,
+depth-view) have no single global pool, and the same pattern — response without
+the right sign — appears in all of them.
 
-### It is the representation, not the weights
+### It is not explained by pretraining
 
-The blindness is independent of pretraining (Table 3 of the paper, frozen-encoder
-response to a feasibility-flipping obstacle):
+Response to the obstacle doesn't depend on how the encoder was pretrained (Table 3
+of the paper, frozen-encoder response to a feasibility-flipping obstacle):
 
 | Encoder | Supervision | Delta-feature | Probe R-squared |
 |---|---|---:|---:|
@@ -133,13 +139,14 @@ response to a feasibility-flipping obstacle):
 | Clearance tokens (ours) | clearance | **+1.48** | **0.71** |
 
 Recognition-pretrained encoders, a self-supervised-pretrained backbone (Sonata), and
-an encoder trained from scratch on the task all fail alike (selectivity -0.014 to
-+0.002; linear-probe R-squared <= 0.05). A clearance-aware tokenization of the *same*
-points moves strongly and is readable (+1.48, R-squared 0.71) and a clearance-supervised
-readout reaches CF-pair 0.983, so the deciding evidence is in the input but discarded
-by the pooled representation. The two reference predictors that ship in this repo,
-`SceneBlindBaseline` (pose-only, chance) and `ClearanceReadout` (param-free geometric
-read, high), bracket exactly this contrast.
+an encoder trained from scratch on the task all score low alike (selectivity -0.014
+to +0.002; linear-probe R-squared <= 0.05). A clearance-aware tokenization of the
+*same* points moves strongly and is readable (+1.48, R-squared 0.71), and a
+clearance-supervised readout reaches CF-pair 0.983 — the deciding evidence is in the
+input, but nothing in recognition or reconstruction training extracts it. The two
+reference predictors that ship in this repo, `SceneBlindBaseline` (pose-only,
+chance) and `ClearanceReadout` (param-free geometric read, high), bracket exactly
+this contrast.
 
 ## Where each model lives
 
@@ -166,7 +173,7 @@ data and weights stay with the original authors under their licenses.
 ## See also
 
 - [docs/protocol.md](protocol.md) for the metrics these numbers are computed with.
-- [docs/leaderboard.md](leaderboard.md) for the same table sorted to make the collapse
+- [docs/leaderboard.md](leaderboard.md) for the same table sorted to make the gap
   obvious, plus the two reference predictors.
 - The provenance record (`provenance.md` in the paper repository) is the source of
   truth for which model is which regime.

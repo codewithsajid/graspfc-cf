@@ -1,8 +1,9 @@
 # Leaderboard
 
-The collapse, in one table. Every benchmark-trained predictor scores high natural
-AUROC and chance CF-pair AUROC: the obstacle is in the input and flips no prediction.
-The two reference predictors that ship with the repo bracket the result.
+The gap, in one table. Every benchmark-trained predictor scores high natural
+AUROC and near-chance CF-pair AUROC: the obstacle is in the input, and the planner's
+label flips, but the prediction barely moves. The two reference predictors that
+ship with the repo bracket the result.
 
 Sorted by natural AUROC (descending) to make the gap obvious: the left column is
 near-perfect, the right column is chance.
@@ -28,8 +29,8 @@ of the paper; per-model within-grasp and pick-clear are not broken out there, so
 read "not reported" rather than a guess.
 
 \* **GRN** is the lone partial exception: it **detects** obstacle presence
-(clear-vs-blocked AUROC 1.00) but is blind to sub-bounding-box shape, so its CF-pair
-entry is the same-bounding-box shape-swap AUROC (0.500 by construction). See
+(clear-vs-blocked AUROC 1.00) but does not resolve sub-bounding-box shape, so its
+CF-pair entry is the same-bounding-box shape-swap AUROC (0.500 by construction). See
 [docs/models.md](models.md) for the non-uniform home-turf verdicts.
 
 ## The two reference anchors

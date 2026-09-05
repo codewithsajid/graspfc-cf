@@ -35,8 +35,8 @@ model must track *where* the obstacle is, not just whether one is present.
 | Visible to the model | items that retain >= 1 obstacle point after FPS to 2048 | 100% (about 13 pts avg) |
 
 Because the flip is caused by the true obstructor and the obstacle survives the
-model's own downsampling, a flat prediction means the model is **ignoring** visible
-evidence, not missing it.
+model's own downsampling, a flat prediction reflects what the model's training
+required it to use, not evidence that never reached it.
 
 ## The three metrics
 
